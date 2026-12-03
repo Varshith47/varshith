@@ -54,3 +54,15 @@ if (navigator.clipboard) {
     }
   });
 }
+
+const desks = document.querySelector('.desks');
+const capacity = document.querySelector('#capacity');
+const seats = Array.from(desks.children);
+function updateHall() {
+  const count = Number(capacity.value);
+  seats.forEach((seat, index) => seat.classList.toggle('filled', index < count));
+  document.querySelector('#occupied').textContent = count + ' / 16 seats';
+}
+document.querySelector('.slider').hidden = false;
+capacity.addEventListener('input', updateHall);
+updateHall();
