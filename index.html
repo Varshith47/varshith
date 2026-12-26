@@ -17,13 +17,16 @@
 <link rel="icon" href="media/mark.svg">
 <link rel="stylesheet" href="folio.css">
 <script defer src="folio.js"></script>
+<link rel="stylesheet" href="studio.css">
+<script defer src="model.js"></script>
+<script defer src="studio.js"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" aria-label="Varshith Reddy Nimma, home" href="#top"><img width="41" height="41" alt="" src="media/mark.svg">Varshith<span>.</span></a>
 <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<div class="tools"><button id="theme" title="Toggle theme" aria-label="Light mode" aria-pressed="false"><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 .01 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1 1M19 19l1 1M4 20l1-1M19 5l1-1"/></svg><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 10 11Z"/></svg></button><a class="outline" href="resume.html">Résumé <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="tools"><button data-tool="palette" class="shortcut" title="Open command menu" aria-label="Command menu" aria-keyshortcuts="Control+k Meta+k"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button><button id="theme" title="Toggle theme" aria-label="Light mode" aria-pressed="false"><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 .01 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1 1M19 19l1 1M4 20l1-1M19 5l1-1"/></svg><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 10 11Z"/></svg></button><a class="outline" href="resume.html">Résumé <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 </div></header>
 <main id="main">
 <section class="wrap hero">
@@ -32,10 +35,11 @@
 <h1>Varshith<br>Reddy Nimma<span>.</span></h1>
 <h2>Software developer <span>/</span> AI &amp; ML student</h2>
 <p>I build web apps for everyday problems, from turning lectures into revision decks to finding a seat on exam day.</p>
-<div class="actions"><a class="primary" href="#work">Explore work <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="outline" href="https://github.com/Varshith47">GitHub <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="actions"><a class="primary" href="#work">Explore work <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><button class="outline" data-tool="recruit">Recruiter view <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
 </div>
-<div class="art" aria-hidden="true"><img fetchpriority="high" width="1024" height="1024" src="media/stack.webp" alt=""><span class="axis a">+</span><span class="axis b">+</span><span class="axis c">+</span><span class="axis d">+</span></div>
+<div class="art"><img fetchpriority="high" width="1024" height="1024" src="media/stack.webp" alt=""><span class="axis a">+</span><span class="axis b">+</span><span class="axis c">+</span><button data-tool="model" class="orbit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg> Explore 3D</button></div>
 </section>
+<div class="wrap rail"><button data-tool="github"><b>◉</b> GitHub activity</button><button data-tool="terminal"><b>&gt;_</b> Terminal</button><button data-tool="share"><b>⤴</b> Share</button><button data-tool="settings"><b>✳</b> Preferences</button></div>
 <section class="wrap section" id="work">
 <div class="eyebrow">01 / Portfolio</div>
 <div class="head"><h2>Selected work<span>.</span></h2>
@@ -99,16 +103,20 @@
 </div></section>
 <section class="wrap section split" id="experience"><div><div class="eyebrow">03 / Background</div><h2>Experience &amp;<br>education<span>.</span></h2></div>
 <div class="timeline">
+<div><div class="meta">Current internship</div><h3>Intern · InAmigos Foundation</h3><p>I’m building a multilingual awareness page to help people discover six community initiatives, choose a cause and find volunteer opportunities.</p><button class="read" data-feature="5">Explore my internship project ↗</button><br></div>
 <div><div class="meta">Apr – Sep 2025 • 6 months</div><h3>Manual Testing Intern</h3><strong>Techify Labs</strong><p>Worked on functional checks, regression testing and documenting issues with clear reproduction steps and expected results.</p></div>
 <div id="education"><div class="meta">2023 – 2027 • In progress</div><h3>B.Tech in CSE · AI &amp; ML</h3><strong>Christu Jyothi Institute of Technology &amp; Science</strong><p>Jangaon, Telangana. Coursework in software engineering, databases, machine learning and deep learning.</p></div>
+<div><div class="meta">Hackathons</div><h3>CJITS · 8-hour hackathon</h3><p>I led a team in a timed campus hackathon. I also hold hackathon participation certificates.</p><button class="read" data-tool="journey">Coding journey ↗</button><br></div>
 <details><summary>Earlier education</summary><p>ABV Junior College · Intermediate · 2021–2023 · 79.8%<br>Vaishnavi High School · Jangaon · 2021</p></details>
 </div></section>
 <section class="wrap section" id="contact">
 <div class="eyebrow">04 / Contact</div><h2>Let’s build together<span>.</span></h2>
 <p>I’m interested in internships and graduate roles in software development, applied AI and QA.</p>
 <div class="actions"><a href="mailto:varshithreddy5623@gmail.com">varshithreddy5623@gmail.com <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="copy" title="Copy email address" aria-label="Copy email address"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 16H3V3h11v2"/></svg></button></div>
-<div id="feedback" role="status"></div></section>
+<button data-tool="contact" class="read write">Write an enquiry <span>↗</span></button><div id="feedback" role="status"></div></section>
 </main>
 <footer class="wrap"><span>© 2026 Varshith Reddy Nimma</span><a href="https://github.com/Varshith47">GitHub <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top">Back to top ↑</a></footer>
 <dialog aria-labelledby="project-title"><div class="inside"><button id="dismiss" aria-label="Close project"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="meta"></div><h2 id="project-title"></h2><div class="story"></div><div id="sample"></div><a class="primary" id="repo">View on GitHub <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a hidden id="demo">Open hosted project ↗</a></div></dialog>
+<button class="ask" data-tool="ask" aria-label="Ask Varshith"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 10h1m4 0h1m4 0h.1"/></svg><span>Ask Varshith</span></button>
+<dialog id="panel" aria-labelledby="panelName"><div class="panelHead"><button data-tool="palette" id="homeMenu">⌘ Menu</button><button id="exit" aria-label="Close panel">×</button></div><div id="bodyPanel"></div></dialog>
 </body></html>
