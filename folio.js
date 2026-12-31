@@ -48,7 +48,8 @@ const samples=[
   ['Switch view','Guest page · Wedding stream, programme and venue','OBS overlay · Couple names and studio branding over the broadcast'],
   ['Review missing skill','Role requires Python, SQL and Docker. The résumé mentions Python and SQL.','Check Docker experience with the candidate. A missing keyword alone does not establish a skill gap.'],
   ['Calculate total','Two swim caps at ₹100 each and one tube at ₹150','2 × ₹100 + ₹150 = ₹350'],
-  ['Switch language','Choose your cause','अपनी रुचि से चुनें','మీ ఆసక్తికి తగిన సేవ']
+  ['Switch language','Choose your cause','अपनी रुचि से चुनें','మీ ఆసక్తికి తగిన సేవ'],
+  ['Check answer','SQL · Which clause filters groups after aggregation?','HAVING filters grouped results. WHERE filters rows before grouping.']
 ];
 const dialog=$('dialog');
 all('[data-case]').forEach(button=>button.onclick=()=>{
@@ -58,7 +59,7 @@ all('[data-case]').forEach(button=>button.onclick=()=>{
   $('.story').replaceChildren(card.querySelector('template').content.cloneNode(true));
   $('#repo').href=card.querySelector('a').href;
   const id=Number(button.dataset.case);
-  const demos = ["https://studydeck.129.225.94.236.sslip.io/","https://exam-seating-allocation-system.onrender.com/",null,"https://hybrid-ai-ml-recruitment.onrender.com/login","https://pool-manegment.free.nf/"];
+  const demos = ["https://studydeck.129.225.94.236.sslip.io/","https://exam-seating-allocation-system.onrender.com/",null,"https://hybrid-ai-ml-recruitment.onrender.com/login","https://pool-manegment.free.nf/","https://varshith47.github.io/inAmigos/","firstround/"];
   $("#demo").hidden = !demos[id];
   if(demos[id]) $("#demo").href = demos[id]; else $("#demo").removeAttribute("href");
   const [label,...states]=samples[id];
@@ -67,7 +68,7 @@ all('[data-case]').forEach(button=>button.onclick=()=>{
   let i=0,student=16;
   const update=()=>{
     area.querySelector('p').textContent=id===1?'Student '+student+' → Hall A, row '+Math.ceil(student/6)+', seat '+((student-1)%6+1):states[i];
-    area.querySelector('button').textContent=(i && (id===3||id===4)?'Reset':label)+' ↻';
+    area.querySelector('button').textContent=(i && (id===3||id===4||id===6)?'Reset':label)+' ↻';
   };
   area.querySelector('button').onclick=()=>{i=(i+1)%states.length;student=student%24+1;update();};
   update();

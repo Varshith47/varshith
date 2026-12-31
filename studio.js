@@ -8,7 +8,7 @@ const portfolio='https://varshith47.github.io/varshith/';
 const tools={ask:'Ask Varshith',recruit:'Recruiter view',github:'GitHub activity',terminal:'Developer terminal',model:'Explore in 3D',resume:'Choose a résumé',contact:'Write an enquiry',share:'Share portfolio',settings:'Preferences',journey:'Coding journey',stats:'Activity on this device',palette:'Quick actions'};
 const links={work:'Selected projects',about:'About & skills',experience:'Experience & education',contactSection:'Contact details'};
 const palette={Lime:['#bafa62','#396805'],Purple:['#c7a6ff','#6234a7'],Cyan:['#6deaef','#006d78'],Orange:['#ffb065','#944300']};
-const career='Currently interning at InAmigos Foundation, where I built a multilingual awareness website. I completed a six-month manual testing internship at Techify Labs from April to September 2025.';
+const career='Currently interning at InAmigos Foundation, where I built a multilingual awareness website and FirstRound. I also documented 12 website improvements. I completed a six-month manual testing internship at Techify Labs from April to September 2025.';
 const education='B.Tech in Computer Science and Engineering (AI & ML) at Christu Jyothi Institute of Technology & Science, Jangaon. Expected graduation in 2027.';
 const routes=[
  [['Lecture','Video captions or a pasted transcript supply the source material.'],['Flask','The server organises lectures and stores revision projects in SQLite.'],['Revision','Generate slides, practise flashcards and review missed questions.']],
@@ -16,7 +16,8 @@ const routes=[
  [['Studio','The studio signs in through Supabase and sets up the event.'],['Event','Next.js reads the saved theme, schedule and external stream link.'],['Broadcast','Guests get a viewing page. The studio gets a separate OBS overlay.']],
  [['Inputs','Start with a job description and résumé text.'],['Matching','The Python pipeline compares candidate profiles with job requirements.'],['Review','Rankings and explanations help a recruiter inspect the evidence.']],
  [['Counter','Staff open a timed swim session or add items to the cart.'],['Records','PHP and MySQL manage customer, session and inventory records.'],['Reporting','The dashboard brings together sales and payment information.']],
- [['Language','Visitors choose an English, Hindi or Telugu HTML page.'],['Interest','Browser-side JavaScript filters six programmes by interest.'],['Volunteer','Visitors continue to the official foundation form.']]
+ [['Language','Visitors choose an English, Hindi or Telugu HTML page.'],['Interest','Browser-side JavaScript filters six programmes by interest.'],['Volunteer','Visitors continue to the official foundation form.']],
+ [['Choose','Pick a topic or draw five questions across all three tracks.'],['Practise','The browser checks each answer and explains it immediately.'],['Retry','Missed questions form a shorter round. Full-round scores stay on the device.']]
 ];
 let cleanup=()=>{};
 function read(key,fallback){try{return JSON.parse(localStorage.getItem('vr3-'+key))??fallback}catch{return fallback}}
@@ -121,7 +122,7 @@ const answers=[
 ];
 function answer(q){
   const text=q.toLowerCase().trim(),compact=text.replace(/[^a-z]/g,'');
-  const i=['studydeck','seatwise','wedlive','talentmatch','aquadesk','inamigos'].findIndex(t=>compact.includes(t));
+  const i=['studydeck','seatwise','wedlive','talentmatch','aquadesk','inamigos','firstround'].findIndex(t=>compact.includes(t));
   if(i>=0)return [(i===5?'My current internship is with InAmigos Foundation. ':'')+projects[i].querySelector('template').content.querySelector('p').textContent,'project-'+i];
   const match=answers.find(([re])=>re.test(text));
   return match?match.slice(1):['I don’t have that detail in the portfolio. Try a project name, skills, education or internship experience.','contact'];
@@ -165,8 +166,9 @@ function resumeChoices(){
 }
 function recruit(){
   bodyPanel.append(el('p',education),el('p',career,'info'),el('h3','Relevant work'));
-  chips(bodyPanel,[0,1,3,5].map(i=>[titles[i],()=>project(i)]));
+  chips(bodyPanel,[0,1,6,3,5].map(i=>[titles[i],()=>project(i)]));
   bodyPanel.append(el('h3','Role-specific résumés'));resumeChoices();
+  const connect=el("a","LinkedIn ↗","choice");connect.href="https://www.linkedin.com/in/varshith-reddy-711580274/";bodyPanel.append(connect);
   bodyPanel.append(button('Get in touch',()=>run('contact'),'primary'));
 }
 function compose(){
