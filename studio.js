@@ -168,7 +168,7 @@ function recruit(){
   bodyPanel.append(el('p',education),el('p',career,'info'),el('h3','Relevant work'));
   chips(bodyPanel,[0,1,6,3,5].map(i=>[titles[i],()=>project(i)]));
   bodyPanel.append(el('h3','Role-specific résumés'));resumeChoices();
-  const connect=el("a","LinkedIn ↗","choice");connect.href="https://www.linkedin.com/in/varshith-reddy-711580274/";bodyPanel.append(connect);
+  const connect=el("a","LinkedIn","choice");connect.href="https://www.linkedin.com/in/varshith-reddy-711580274/";bodyPanel.append(connect);
   bodyPanel.append(button('Get in touch',()=>run('contact'),'primary'));
 }
 function compose(){
